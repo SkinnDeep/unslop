@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  /* Physical scene: morning north-window light on archival cotton-rag paper */
+  --color-bg: oklch(0.968 0.005 86);
+  --color-surface: oklch(0.99 0.003 86);
+  --color-surface-subtle: oklch(0.94 0.007 84);
+  --color-ink: oklch(0.165 0.01 55);
+  --color-ink-muted: oklch(0.45 0.01 60);
+  --color-border: oklch(0.165 0.01 55 / 0.14);
+  --color-border-strong: oklch(0.165 0.01 55 / 0.3);
+
+  /* Restrained signal accent: Prussian cobalt */
+  --color-accent: oklch(0.42 0.125 252);
+  --color-accent-ink: oklch(0.985 0.003 86);
+
+  /* Typography */
+  --font-display: "Newsreader Variable", "Newsreader", Georgia, serif;
+  --font-sans: "Figtree Variable", "Figtree", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .hover-ink:hover {
+    color: var(--color-ink);
+  }
+  .hover-accent:hover {
+    color: var(--color-accent);
+  }
+}

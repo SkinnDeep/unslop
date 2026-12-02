@@ -4,6 +4,8 @@
 
 Compatible with **Claude Code**, **Cursor**, **Codex CLI**, **GitHub Copilot**, **Gemini CLI**, **Antigravity**, and any agent supporting the [Agent Skills](https://agentskills.io) specification.
 
+**Live showcase:** [skinndeep.github.io/unslop](https://skinndeep.github.io/unslop/)
+
 ---
 
 ## Before / After Preview
@@ -80,10 +82,12 @@ Every recommended tool is open source or has a usable free tier (verified `2026-
 
 ```text
 unslop/
+├── .github/workflows/deploy.yml  # GitHub Pages build & deploy workflow
 ├── SKILL.md                      # Core workflow + progressive-disclosure routing
 ├── README.md                     # Human-facing documentation & installation
 ├── LICENSE                       # Apache-2.0 license
 ├── NOTICE.md                     # Upstream attribution (links only; zero copied code)
+├── site/                         # GitHub Pages showcase site (Vite + React + Tailwind v4)
 ├── docs/
 │   └── screenshots/
 │       ├── before.png            # Default vibecoded output capture
