@@ -6,9 +6,11 @@
 
 This skill builds on ideas and workflows pioneered by the following open projects and authors:
 
-- **Impeccable** by Paul Bakaus — [github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) / [impeccable.style](https://impeccable.style) (Apache-2.0). Primary design-quality vocabulary, context-first workflow, and critique/polish commands that `beautiful-frontend` defers to when installed.
+- **Impeccable** by Paul Bakaus — [github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) / [impeccable.style](https://impeccable.style) (Apache-2.0). Primary design-quality vocabulary, physical-scene/color-strategy framing, anti-slop rules, and critique/polish commands that `beautiful-frontend` defers to when installed.
 - **Anthropic `frontend-design`** — [github.com/anthropics/skills](https://github.com/anthropics/skills) (`skills/frontend-design/`). Foundational anti-slop workflow and subject-matter grounding pattern.
-- **design-taste** (`h3nryprod01/design-taste`) — [github.com/h3nryprod01/design-taste](https://github.com/h3nryprod01/design-taste), synthesizing **Impeccable**, **Emil Kowalski's design-engineering skill** (`emilkowalski/skill`), and **taste-skill** (`leonxlnx/taste-skill`) for physics-driven motion and component craft.
+- **taste-skill** (`Leonxlnx/taste-skill`) — [github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT). Gen-1/Gen-2 AI-tell detection, layout/hero discipline, and pre-flight verification concepts.
+- **design-taste** (`h3nryprod01/design-taste`) — [github.com/h3nryprod01/design-taste](https://github.com/h3nryprod01/design-taste), synthesizing **Impeccable**, **Emil Kowalski's design-engineering craft** (`emilkowalski/skill`), and **taste-skill**.
+- **Vercel Web Interface Guidelines** — [github.com/vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) & [github.com/vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (MIT), originating from Rauno Freiberg's interaction-design craft rules.
 - **Agent Skills Open Specification** — [agentskills.io](https://agentskills.io). Standard `SKILL.md` frontmatter and progressive-disclosure layout used across AI coding agents.
 
 ## Linked Open-Source Ecosystem

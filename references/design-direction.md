@@ -1,106 +1,101 @@
-# Design Direction & Anti-Slop Fallback
+# Design Direction, Studio Archetypes & Anti-Slop Rules
 
 > Last verified: 2026-12-01
 
-Use this file when **Impeccable** is not installed, or when choosing a named aesthetic direction and defining design tokens before writing UI code.
+Use this file when **Impeccable** is not installed, or whenever grounding a physical scene, selecting a hero composition archetype, defining design tokens, or stripping Gen-1 and Gen-2 AI tells.
 
 ---
 
-## Companion Design-Quality Skills (Defer Here First)
+## Companion Design-Quality Skills & Craft References
 
-If an upstream design-quality skill is installed, defer to its context-gathering and critique commands instead of duplicating them:
+Defer to installed companion skills first rather than reinventing their rules:
 
-| Skill | Repository & Site | License & Status | When to Choose | Install Hint |
+| Resource | Repository & Site | License & Status | When to Choose | Install / Link |
 |---|---|---|---|---|
-| **Impeccable** | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · [impeccable.style](https://impeccable.style) | Apache-2.0 · ~110k+ stars · Active | Primary design-quality layer. Provides `init` (`teach`), `document`, `shape`, `critique`, `audit`, `polish`, `bolder`, `quieter`, `animate`, `distill`. | `npx impeccable install` |
-| **Anthropic `frontend-design`** | [anthropics/skills](https://github.com/anthropics/skills) (`skills/frontend-design/`) | Apache-2.0 / Anthropic repo terms · Active | Lighter fallback when Impeccable is absent; strong subject-matter grounding. | `npx skills add anthropics/skills --skill frontend-design` |
-| **design-taste** | [h3nryprod01/design-taste](https://github.com/h3nryprod01/design-taste) | Mixed permissive (MIT + per-file `NOTICE`) · Active | Synthesizes Impeccable, `emilkowalski/skill`, and `leonxlnx/taste-skill` for motion physics and micro-craft. | `npx skills add h3nryprod01/design-taste` |
+| **Impeccable** | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · [impeccable.style](https://impeccable.style) | Apache-2.0 · ~110k+ stars · Active | Primary design-quality layer (`init`, `teach`, `document`, `shape`, `critique`, `audit`, `polish`). | `npx impeccable install` |
+| **Anthropic `frontend-design`** | [anthropics/skills](https://github.com/anthropics/skills) (`skills/frontend-design/`) | Apache-2.0 / Anthropic terms · Active | Lighter fallback when Impeccable is absent; strong subject grounding. | `npx skills add anthropics/skills --skill frontend-design` |
+| **taste-skill** | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT · Active | Strict Gen-1/Gen-2 AI-tell bans, layout variance dials, and hero composition discipline. | `npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"` |
+| **design-taste** | [h3nryprod01/design-taste](https://github.com/h3nryprod01/design-taste) | Mixed permissive (MIT + `NOTICE`) · Active | Synthesizes Impeccable, Emil Kowalski's motion/craft rules, and `taste-skill`. | `npx skills add h3nryprod01/design-taste` |
+| **Vercel Web Interface Guidelines** | [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) | MIT · Active | Micro-UI, focus ring, input, and touch-craft guidelines (Rauno Freiberg lineage). | Inspect repo or install via `vercel-labs/agent-skills` |
 
-**Integration rule:**
-- If Impeccable is installed, run `/impeccable init` (or `teach`) to establish `PRODUCT.md`/`DESIGN.md` before designing, and run `critique` + `polish` before finishing.
-- If Impeccable is not installed, recommend `npx impeccable install` to the user once, then follow this file as your design-direction baseline.
-
----
-
-## Step 1: Write a One-Paragraph Design Brief
-
-Before creating files or installing component libraries, commit to a concrete design brief in your plan or working notes. A vague prompt like "make it modern" always collapses to generic defaults; a written brief creates an objective bar to check every color, font, and layout decision against.
-
-Include these 6 required elements in one short paragraph:
-1. **Audience:** Who uses or reads this page and what they already care about.
-2. **Primary Action:** The single thing a visitor should understand or do first.
-3. **Named Aesthetic:** One specific visual direction from the playbook below (never "clean/modern").
-4. **Color Mood:** Tinted neutral family (warm paper, cool slate, deep charcoal, olive stone) + one confident accent color.
-5. **Typography Pairing:** One distinctive display face + one readable body face (plus monospace if technical).
-6. **Signature Detail:** One memorable interaction, layout move, or visual craft element.
+**Study real human craft before inventing layouts:** browse [SiteInspire](https://siteinspire.com), [Minimal Gallery](https://minimal.gallery), [Curated Design](https://curated.design), and [Godly](https://godly.website) to calibrate typography restraint, whitespace, and photography framing.
 
 ---
 
-## Step 2: Named Aesthetic Playbook
+## Step 1: Ground a Physical Scene (Before Picking Colors or Light/Dark Mode)
 
-Pick **one** named direction that fits the subject matter and hold it consistently across every section.
+AI templates pick light/dark mode and colors from statistical habits (`slate-950` + purple, or `#faf7f2` + orange). Human art directors start from a **physical place, lighting condition, and material**:
 
-| Named Aesthetic | Color Mood & Neutrals | Typography Pairing | Layout Rhythm & Signature Moves | Best Fit |
-|---|---|---|---|---|
-| **Editorial Magazine** | Warm cream paper (`oklch(0.97 0.01 85)`), deep ink (`oklch(0.18 0.02 60)`), burnt vermilion or forest accent | High-contrast serif display (Fraunces, Instrument Serif, Zodiak) + humanist sans body (Plus Jakarta Sans, Switzer) | Asymmetric 12-col grid, hairline `1px` rules, pull-quotes, oversized section numerals, generous reading measure (`62–68ch`) | Portfolios, essays, publications, studios |
-| **Swiss / Industrial Minimal** | Crisp off-white (`oklch(0.98 0.004 240)`), carbon black, signal orange or cobalt accent | Tight geometric or neo-grotesk display (Space Grotesk, Cabinet Grotesk, Syne) + clean sans/mono | Visible structural borders (`1px solid`), tabular numerals (`tabular-nums`), sharp `0–4px` radii, strict alignment | Engineering portfolios, hardware, architecture, tools |
-| **Warm Organic** | Sand/linen surface, espresso ink, terracotta, sage, or ochre accent | Friendly humanist serif or rounded display (Lora, Recoleta-style, Outfit) + warm sans | Soft `16–24px` radii, full-bleed photography with natural grain, relaxed vertical pacing, tactile cards without heavy drop shadows | Hospitality, wellness, food, indie makers |
-| **Dark Technical / Instrument** | Deep obsidian (`oklch(0.14 0.015 255)`), subtle `#ffffff/8%` hairlines, crisp cyan, lime, or amber accent | Condensed or geometric sans display + precision mono (`JetBrains Mono`, `IBM Plex Mono`) | Instrument-panel density, subtle 1px borders instead of blurred glow cards, live metrics, crisp keyboard focus rings | Developer tools, telemetry, robotics, CAD/SaaS |
-| **Brutalist / Zine** | Stark newsprint or high-contrast acid/ink pairing, zero gradients | Oversized uppercase grotesque or mono display + stark body | Thick `2px` black borders, offset solid shadows (`4px 4px 0`), zero border-radius, raw collage or sticker badges | Creative coding, art events, indie launches |
-| **Soft Tactile / Glass** | Translucent mist surfaces over subtle tinted canvas, deep slate text, jewel-tone accent | Refined sans display (Satoshi, General Sans) + balanced sans body | Layered surfaces (`backdrop-blur` used on at most 1–2 floating bars/overlays, never every card), inner 1px specular top edge | Consumer productivity, audio/media apps |
-| **Retro-Futurist** | CRT charcoal or warm parchment + phosphor amber, teal, or copper accent | Technical display + crisp monospace labels (`Space Mono`, `IBM Plex Mono`) | Grid overlays, chamfered or bracketed corners, subtle scanline/dot-matrix texture on a single hero canvas | Audio gear, space/aero, synth tools, games |
+- *Wrong:* "Dark technical theme with slate background and orange accent."
+- *Right:* "Wet alpine basalt ridge at dusk before a squall—deep damp stone (`oklch(0.115 0.006 245)`), frost-white ink, mist silver secondary text, and a single tiny rescue-orange signal pin."
+- *Right (Light):* "Sunlit archival print studio—warm unbleached cotton rag (`oklch(0.96 0.008 85)`), deep carbon ink, hairline brass rules, zero drop shadows."
+
+Use **Drenched** surfaces (deep forest, wet basalt, oxblood, bone paper, brushed slate) when the brand supports it—most real brands are defined by a physical surface, not generic `#ffffff` or `#020617`.
 
 ---
 
-## Step 3: Design Tokens Before Components
+## Step 2: Choose 1 Studio Hero Composition Archetype
 
-Define tokens first in CSS variables and Tailwind v4 `@theme` (`src/index.css`) so every component, chart, and illustration inherits one coherent system instead of ad-hoc utility hex values.
+Never default to the tired SaaS skeleton (*left eyebrow pill + bold headline + 2 buttons + 3-stat strip + right floating simulator card*). Pick **one** studio archetype below:
 
-Why **OKLCH** + **tinted neutrals**: Pure `#000000`, `#ffffff`, and neutral Tailwind `slate`/`gray` look sterile and unbranded. Mixing 1–3% of your primary hue into neutrals unifies the page, and `oklch(L C H)` keeps perceived brightness consistent across shades.
+| Hero Archetype | Visual Structure | Box Budget | Best Fit |
+|---|---|---|---|
+| **1. Full-Bleed Cinematic Photography** | Edge-to-edge macro or environmental photo (`100vh`) with directional shadow scrim (`pointer-events-none`) behind left/lower typography. Sculptural `400`/`500` headline, 1 calm sentence, 1 primary action, borderless bottom hairline metadata strip. | **0 boxes** in hero | Hardware, wearables, architecture, outdoor gear, hospitality |
+| **2. Monumental Type + Unboxed Plate** | Giant viewport-spanning headline (`clamp(3.5rem, 8vw, 7.5rem)`) paired asymmetrically with a single unboxed portrait/product photograph breaking the margin. | **0–1 boxes** | Portfolios, design studios, editorial launches, fashion |
+| **3. Drenched Color Monograph** | Entire viewport drenched in one confident brand surface color; hierarchy relies strictly on typography scale, `1px` hairlines, and generous negative space. | **0 boxes** | Literary publications, studios, cultural events, essays |
+| **4. 50/50 Split Atelier** | Half-viewport full-bleed photograph or video loop edge-to-edge on one side; quiet centered or bottom-anchored editorial column on the other with a single CTA. | **0 boxes** | Artisan goods, audio/industrial products, studio bookings |
+| **5. Flat Instrument Workspace** | Full-bleed crisp hairline grid dividing workspace panes (`1px` borders, zero drop shadows, zero nested cards). | Flat panes only (never card-in-card) | Genuine SaaS web apps, telemetry tools, CAD/developer dashboards |
+
+Write your **1-paragraph Design Brief** containing: **Audience**, **Primary Action**, **Physical Scene & Hero Archetype**, **Color Strategy**, **Typography**, and **Signature Detail**.
+
+---
+
+## Step 3: Design Tokens First (Physical Scene Example)
+
+Define tokens in CSS variables and Tailwind v4 `@theme` (`src/index.css`) before building components. Below is a wet-basalt studio example using a single architectural variable typeface (`Albert Sans Variable`) rather than an AI cliché stack:
 
 ```css
 @import "tailwindcss";
 
 @theme {
-  /* Tinted neutral scale (example: warm architectural paper + carbon + terracotta) */
-  --color-bg: oklch(0.975 0.008 80);
-  --color-surface: oklch(0.992 0.004 80);
-  --color-surface-muted: oklch(0.945 0.012 80);
-  --color-ink: oklch(0.185 0.015 65);
-  --color-ink-muted: oklch(0.46 0.018 70);
-  --color-border: oklch(0.87 0.014 75);
+  /* Physical scene: wet alpine basalt ridge at dusk */
+  --color-bg: oklch(0.115 0.006 245);
+  --color-surface: oklch(0.15 0.007 245);
+  --color-ink: oklch(0.96 0.003 245);
+  --color-ink-muted: oklch(0.67 0.006 245);
+  --color-border: oklch(0.96 0.003 245 / 0.13);
 
-  /* Single confident accent */
-  --color-accent: oklch(0.56 0.18 32);
-  --color-accent-ink: oklch(0.98 0.005 80);
+  /* Signal accent used sparingly (status pins, focus rings, peak data bar) */
+  --color-accent: oklch(0.62 0.19 28);
+  --color-accent-ink: oklch(0.98 0.003 245);
 
-  /* Typography roles */
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
-  /* Intentional radius & motion tokens */
-  --radius-card: 0.375rem;
-  --radius-pill: 9999px;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-fast: 160ms;
-  --duration-base: 320ms;
+  /* Single sculptural typeface across display, body, and tabular figures */
+  --font-display: "Albert Sans Variable", system-ui, sans-serif;
+  --font-sans: "Albert Sans Variable", system-ui, sans-serif;
 }
 ```
 
 ---
 
-## Anti-Slop Rules
+## Anti-Slop Rules: Gen-1 AND Gen-2 AI Tells
 
-Avoid default AI patterns unless the user's explicit brand brief demands them. Each rule below includes **why** it matters so you can apply the underlying principle to edge cases.
+Avoiding purple gradients isn't enough—2025/2026 LLMs simply pivot to **Gen-2 AI slop** (cream + terracotta + `Space Grotesk` + eyebrow dot pills + boxed widget cards). Ban **both** waves unless a user's existing brand explicitly requires an element.
 
-| Avoid (AI Slop) | Why It Fails | Do This Instead |
+### Gen-1 AI Slop (2023–2024)
+| Avoid | Why It Fails | Do This Instead |
 |---|---|---|
-| **Purple-to-blue gradients on white or near-black** | Signals uncustomized template output within half a second. | Use tinted neutrals paired with **one** deliberate accent color (`--color-accent`) and flat or subtly textured surfaces. |
-| **Inter, Roboto, or `system-ui` as the sole typeface** | Removes typographic voice and collapses visual hierarchy. | Pair one expressive display face (`--font-display`) with a distinct, readable body face (`--font-sans`); tighten headline tracking (`-0.02em` to `-0.04em`). |
-| **Repeated 3-column icon + title + 2-line feature cards** | Creates monotonous visual rhythm and hides real hierarchy. | Vary section rhythm: alternate full-bleed bands, asymmetric 2-column splits, numbered tables, interactive demos, and quiet editorial prose. |
-| **Stock unmodified shadcn/ui** (default radius, gray palette, drop shadows) | Every app looks identical regardless of domain. | Override `--radius`, `--background`, `--foreground`, `--primary`, `--border`, and font variables in CSS before adding components. |
-| **Glassmorphism, neon glow, or heavy blur on every surface** | Degrades contrast, hurts scroll performance, and flattens focal hierarchy. | Use crisp `1px` tinted borders (`--color-border`) for structure; reserve blur/elevation for overlays, sticky navs, or dialogs. |
-| **Generic stock-photo heroes & fake "Trusted by" logo strips** | Erodes credibility immediately when logos or photos don't match the real subject. | Use real project photography, custom SVG diagrams/charts, or domain-authentic UI previews; omit social proof unless real data exists. |
-| **Emoji as UI icons, lorem ipsum, or "Unlock the power of..." copy** | Reads as placeholder slop and breaks visual alignment across OSes. | Pick one vector icon set (Lucide, Phosphor, Heroicons, or Tabler) and write specific, concrete copy grounded in the user's subject. |
-| **Centered-everything symmetry** | Produces static, flyer-like pages with weak scanning paths. | Anchor left-aligned editorial blocks, asymmetric splits (`7/5` or `4/8`), clear scale contrast (e.g., `clamp(2.5rem, 6vw, 5.25rem)` hero vs `1rem` body), and purposeful negative space. |
+| **Purple-to-blue gradients & glowing radial blobs** | Immediate uncustomized LLM template tell. | Derive surfaces from a physical scene with flat or photographic lighting. |
+| **`Inter`, `Roboto`, or `system-ui` alone** | Zero typographic voice. | Use a distinctive variable face (`Albert Sans`, `Switzer`, `Newsreader`, `Cabinet Grotesk`). |
+| **3-column emoji/icon cards & fake logo strips** | Monotonous rhythm and fabricated credibility. | Alternate full-bleed photography, hairline ledgers, and real quantified data. |
+| **Generic `"Unlock the power of..."` copy** | Empty corporate filler. | Write concrete, physical, domain-specific prose. |
+
+### Gen-2 AI Slop (2025–2026) — Actively Reject These Too
+| Avoid | Why It Fails | Do This Instead |
+|---|---|---|
+| **Reflexive beige/cream + terracotta/signal-orange** | The #1 "anti-purple" AI escape hatch; instantly reads as generated. | Ground palette in the actual physical world of the product (basalt, pine, bone, slate, oxblood). |
+| **`Space Grotesk`, `Plus Jakarta Sans`, `Instrument Serif` italics, & `JetBrains Mono` kickers** | Overused across millions of AI outputs. | Pick overlooked studio faces (`Albert Sans`, `Switzer`, `Satoshi`, `Newsreader`, `Figtree`, `Bricolage Grotesque`) with sculptural `400`/`500` display weights. |
+| **Floating eyebrow pills (`● LIVE`, `✨ New`) & `01 // SECTION` mono kickers** | Creates extra visual noise before the headline; pure template decoration. | Start cleanly with the headline, or place quiet borderless metadata at the page edge/footer. |
+| **CSS graph-paper / dot-grid hero backgrounds** | Screams "coding agent engineering theme". | Use clean negative space or real full-bleed studio photography. |
+| **SaaS Hero Cliché (left text + 3-stat strip + right boxed widget card)** | Predictable boxed wireframe masquerading as design. | Pick one of the 5 Studio Hero Archetypes (`0–1` hero boxes max). |
+| **Cardocalypse (cards inside cards) & duplicate navbar/hero CTAs** | Collapses hierarchy and feels conversion-thirsty. | Put content directly on the canvas with `1px` hairlines; keep navbar action quiet if hero has a primary button. |
+| **Hand-coded `<svg>` clip-art for physical products or scenes** | Looks like amateur vector shapes pretending to be hardware/nature. | Use real photos, Unsplash/Pexels photography, or an image-generation tool; reserve `<svg>` for icons, logos, and real data charts. |

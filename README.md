@@ -10,8 +10,8 @@ Compatible with **Claude Code**, **Cursor**, **Codex CLI**, **GitHub Copilot**, 
 
 | Generic AI Output *(Without Skill)* | Intentional Design *(With `beautiful-frontend`)* |
 |---|---|
-| ![Before screenshot: default purple gradient, Inter font, and three emoji cards](docs/screenshots/before.png) | ![After screenshot: Swiss Industrial Field Instrument aesthetic with OKLCH tokens and Space Grotesk](docs/screenshots/after.png) |
-| *Default vibecoded output: `slate-950`, purple-to-blue gradient text, `Inter`, fake logo strip, and three identical emoji cards.* | *Redesigned with `beautiful-frontend`: Swiss / Industrial Field Instrument aesthetic, OKLCH drafting-chalk + Rescue Orange tokens, self-hosted Space Grotesk / DM Sans / JetBrains Mono, interactive hardware simulator (`motion/react`), and token-wired telemetry (`recharts`).* |
+| ![Before screenshot: default purple gradient, Inter font, and three emoji cards](docs/screenshots/before.png) | ![After screenshot: Full-bleed studio hardware photography on wet alpine basalt with sculptural Albert Sans typography](docs/screenshots/after.png) |
+| *Default vibecoded output: `slate-950`, purple-to-blue gradient text, `Inter`, fake logo strip, and three identical emoji cards.* | *Redesigned with `beautiful-frontend`: Full-bleed macro hardware photography on wet alpine basalt, zero hero cards/eyebrow pills/mono kickers, sculptural `400`-weight `Albert Sans Variable` typography, interactive bottom-bar telemetry (`motion/react`), and unboxed `recharts` field data.* |
 
 ---
 
@@ -68,7 +68,7 @@ Every recommended tool is open source or has a usable free tier (verified `2026-
 
 | Category | Resources Covered | Reference File |
 |---|---|---|
-| **Design Quality & Anti-Slop** | [Impeccable](https://github.com/pbakaus/impeccable), [Anthropic `frontend-design`](https://github.com/anthropics/skills), [design-taste](https://github.com/h3nryprod01/design-taste), OKLCH token playbook | [design-direction.md](references/design-direction.md) |
+| **Design Quality & Anti-Slop** | [Impeccable](https://github.com/pbakaus/impeccable), [Anthropic `frontend-design`](https://github.com/anthropics/skills), [taste-skill](https://github.com/Leonxlnx/taste-skill), [design-taste](https://github.com/h3nryprod01/design-taste), [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), Gen-1 & Gen-2 anti-slop rules | [design-direction.md](references/design-direction.md) |
 | **Component Registries** | [shadcn/ui](https://ui.shadcn.com) (MIT), [Magic UI](https://magicui.design) (MIT), [Aceternity UI](https://ui.aceternity.com) (Free core), [React Bits](https://reactbits.dev) (MIT), [21st.dev](https://21st.dev), [coss ui](https://coss.com/ui) (MIT registry), [Motion Primitives](https://motion-primitives.com) (MIT), [Cult UI](https://cult-ui.com) (MIT), [Kibo UI](https://kibo-ui.com) (MIT), [Animate UI](https://animate-ui.com) (MIT + Commons Clause) | [components.md](references/components.md) |
 | **Animation & 3D** | Native CSS (`@starting-style`, `view()`, View Transitions), [Motion](https://motion.dev) (`motion`, MIT), [GSAP](https://gsap.com) (100% free Standard License incl. former Club plugins), [Lenis](https://lenis.dev) (MIT), [dotLottie](https://lottiefiles.com) (MIT), [Rive](https://rive.app) (MIT runtime), [Three.js](https://threejs.org) / [React Three Fiber](https://r3f.docs.pmnd.rs) (MIT) | [animation.md](references/animation.md) |
 | **Charts & Data Viz** | [shadcn/ui Charts](https://ui.shadcn.com/docs/components/chart) (MIT), [Recharts](https://recharts.org) (MIT), [Chart.js](https://www.chartjs.org) (MIT), [Observable Plot](https://observablehq.com/plot) (ISC), [D3.js](https://d3js.org) (ISC), [Apache ECharts](https://echarts.apache.org) (Apache-2.0), [uPlot](https://github.com/leeoniya/uPlot) (MIT), [visx](https://airbnb.io/visx) (MIT), [Tremor](https://tremor.so) (Apache-2.0) | [charts-and-data.md](references/charts-and-data.md) |

@@ -1,18 +1,22 @@
-# Animation & Motion
+# Animation, Motion & Interaction Micro-Craft
 
 > Last verified: 2026-12-01
 
-Great motion explains spatial relationships, confirms interaction, and gives a page one memorable signature moment. Bad motion delays content, janks scroll, or animates ten things at once.
+Great motion explains spatial relationships, confirms touch, and stays invisible once learned. Bad motion delays content, janks scroll, or bounces ten elements at once.
 
 ---
 
-## Core Motion Rules (Why + How)
+## Core Motion & Design-Engineering Micro-Craft
 
-1. **Respect `prefers-reduced-motion` always.** Vestibular disorders and user preferences are non-negotiable. Wrap React apps in `<MotionConfig reducedMotion="user">`, guard CSS animations with `@media (prefers-reduced-motion: reduce)`, and skip smooth-scroll overrides when reduced motion is enabled.
-2. **Animate compositor properties only (`transform`, `opacity`, `clip-path`).** Animating `width`, `height`, `top`, `left`, or `margin` forces layout recalculation and drops frames on mobile.
-3. **One signature motion idea per page.** A single well-crafted scroll reveal, shared-element `layoutId` transition, or hero stagger feels intentional; animating every card, badge, and paragraph looks noisy and slow.
-4. **Prefer CSS when CSS is enough.** Zero-JS CSS transitions, `@starting-style`, and scroll-driven animations keep bundle size small and run off the main thread.
-5. **Keep durations tight and easing consistent.** UI micro-interactions belong at `140ms–220ms`; section entrances at `350ms–550ms`. Define shared easing tokens (e.g., `cubic-bezier(0.16, 1, 0.3, 1)`) rather than mixing random curves.
+Synthesized from modern design-engineering standards (including **Emil Kowalski**'s animation principles and **Rauno Freiberg**'s interaction guidelines):
+
+1. **The 300ms UI Cap:** Keep interactive UI transitions (tabs, popovers, drawers, hover responses) under `300ms` (`140ms–220ms` ideal). Slow UI animations make the interface feel sluggish.
+2. **Use `ease-out` for entrances, never `ease-in`:** Elements entering or exiting should start fast (immediate response) and settle smoothly (`cubic-bezier(0.16, 1, 0.3, 1)`). `ease-in` feels laggy at the start.
+3. **Never animate from `scale(0)`:** Real objects don't collapse to nothingness. Animate dialogs, tooltips, and menus from `scale(0.94–0.98)` + `opacity: 0`.
+4. **Tactile press & frequency discipline:** Add subtle `active:scale-[0.98]` feedback on primary tactile buttons; strip entrance animations from high-frequency repeated actions (keyboard shortcuts, rapid tab toggles).
+5. **Pointer-event & layout stability:** Put `pointer-events-none` on all decorative scrims, glows, and animated `layoutId` pills so clicks never get swallowed. Never change `font-weight` on hover or active states (changing weight shifts text width and jitters neighbors).
+6. **Isolate hover states to pointer devices:** Wrap hover-only transforms inside `@media (hover: hover)` so touch screens don't get stuck in sticky hover states.
+7. **Animate compositor properties only (`transform`, `opacity`, `clip-path`) & respect `prefers-reduced-motion`:** Wrap React apps in `<MotionConfig reducedMotion="user">` and guard CSS scroll animations with `@media (prefers-reduced-motion: no-preference)`.
 
 ---
 
@@ -52,12 +56,12 @@ Great motion explains spatial relationships, confirms interaction, and gives a p
 }
 
 @keyframes fade-rise {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 ```
 
-### 2. Motion (`motion/react`) with Reduced-Motion Guard
+### 2. Motion (`motion/react`) with Reduced-Motion Guard & Safe `layoutId`
 ```tsx
 import { MotionConfig, motion } from "motion/react";
 
@@ -65,16 +69,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }
 
-export function SectionReveal({ children }: { children: React.ReactNode }) {
+export function TabUnderline({ active }: { active: boolean }) {
+  if (!active) return null;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {children}
-    </motion.div>
+    <motion.span
+      layoutId="tab-underline"
+      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+      className="pointer-events-none absolute right-0 bottom-0 left-0 h-px bg-[var(--color-ink)]"
+    />
   );
 }
 ```
@@ -96,9 +98,11 @@ export function PinnedStory() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".story-step", {
         opacity: 0,
-        y: 24,
-        stagger: 0.12,
-        scrollTrigger: { trigger: scope.current, start: "top 75%" },
+        y: 18,
+        duration: 0.45,
+        ease: "power3.out",
+        stagger: 0.1,
+        scrollTrigger: { trigger: scope.current, start: "top 78%" },
       });
     });
   }, { scope });
