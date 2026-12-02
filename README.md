@@ -20,10 +20,8 @@ Compatible with **Claude Code**, **Cursor**, **Codex CLI**, **GitHub Copilot**, 
 ### Option 1: Universal CLI (`npx skills`)
 
 ```bash
-npx skills add <your-username>/unslop
+npx skills add SkinnDeep/unslop
 ```
-
-*(Replace `<your-username>` with the GitHub owner/org once published.)*
 
 ### Option 2: Copy Directly Into Your Agent's Skills Directory
 
@@ -38,7 +36,7 @@ Clone the repo and copy the `unslop/` folder into either the **project** or **us
 | **GitHub Copilot** | `.github/skills/unslop/` *(or `.agents/skills/`)* | `~/.copilot/skills/unslop/` |
 
 ```bash
-git clone https://github.com/<your-username>/unslop.git
+git clone https://github.com/SkinnDeep/unslop.git
 mkdir -p ~/.agents/skills
 cp -r unslop ~/.agents/skills/unslop
 ```
