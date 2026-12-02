@@ -1,16 +1,17 @@
 ---
-name: beautiful-frontend
+name: unslop
 description: >
-  Build beautiful, distinctive, non-generic websites and web UIs with free
-  libraries. Use this skill whenever the user wants to build, redesign, or
-  polish a website, landing page, portfolio, dashboard, web app UI, or
-  component, or says things like "make it look good", "modern", "premium",
-  "not AI-looking", "add animations", "add a chart", or "deploy to GitHub
-  Pages", even if they don't mention design explicitly.
+  Turn coding agents into studio-grade frontend builders free of Gen-1 and
+  Gen-2 AI slop using free, open-source tools. Use this skill whenever the
+  user wants to build, redesign, or polish a website, landing page, portfolio,
+  dashboard, web app UI, or component, or says things like "make it look good",
+  "modern", "premium", "not AI-looking", "unslop this", "add animations",
+  "add a chart", or "deploy to GitHub Pages", even if they don't mention
+  design explicitly.
 license: Apache-2.0
 ---
 
-# Beautiful Frontend
+# unslop
 
 Turn any frontend task—new build, redesign, component, animation, chart, or static deploy—into studio-grade, non-generic craft using free and open-source tools.
 

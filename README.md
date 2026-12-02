@@ -1,6 +1,6 @@
-# Beautiful Frontend
+# unslop
 
-An open, cross-agent skill (`SKILL.md` + curated reference guides) that steers AI coding agents past both **Gen-1 AI slop** (purple gradients, `Inter` everywhere, glowing orbs, 3 emoji cards) and **Gen-2 AI slop** (reflexive beige+orange palettes, `Space Grotesk`/`Instrument Serif` defaults, eyebrow dot pills, `01 //` mono kickers, nested cards, cartoon product `<svg>`s) toward studio-grade websites built with verified free and open-source tools.
+**unslop** is an open, cross-agent skill (`SKILL.md` + curated reference guides) that steers AI coding agents past both **Gen-1 AI slop** (purple gradients, `Inter`, glowing orbs, 3 emoji cards) and **Gen-2 AI slop** (reflexive cream-and-orange palettes, `Space Grotesk`, eyebrow dot pills, `01 //` mono kickers, nested cards, cartoon `<svg>` illustrations) toward studio-grade websites built with free, open-source tools.
 
 Compatible with **Claude Code**, **Cursor**, **Codex CLI**, **GitHub Copilot**, **Gemini CLI**, **Antigravity**, and any agent supporting the [Agent Skills](https://agentskills.io) specification.
 
@@ -8,10 +8,10 @@ Compatible with **Claude Code**, **Cursor**, **Codex CLI**, **GitHub Copilot**, 
 
 ## Before / After Preview
 
-| Generic AI Output *(Without Skill)* | Intentional Design *(With `beautiful-frontend`)* |
+| Generic AI Output *(Without Skill)* | Intentional Design *(With `unslop`)* |
 |---|---|
 | ![Before screenshot: default purple gradient, Inter font, and three emoji cards](docs/screenshots/before.png) | ![After screenshot: Full-bleed studio hardware photography on wet alpine basalt with sculptural Albert Sans typography](docs/screenshots/after.png) |
-| *Default vibecoded output: `slate-950`, purple-to-blue gradient text, `Inter`, fake logo strip, and three identical emoji cards.* | *Redesigned with `beautiful-frontend`: Full-bleed macro hardware photography on wet alpine basalt, zero hero cards/eyebrow pills/mono kickers, sculptural `400`-weight `Albert Sans Variable` typography, interactive bottom-bar telemetry (`motion/react`), and unboxed `recharts` field data.* |
+| *Default vibecoded output: `slate-950`, purple-to-blue gradient text, `Inter`, fake logo strip, and three identical emoji cards.* | *Redesigned with `unslop`: Full-bleed macro hardware photography on wet alpine basalt, zero hero cards/eyebrow pills/mono kickers, sculptural `400`-weight `Albert Sans Variable` typography, interactive bottom-bar telemetry (`motion/react`), and unboxed `recharts` field data.* |
 
 ---
 
@@ -20,32 +20,32 @@ Compatible with **Claude Code**, **Cursor**, **Codex CLI**, **GitHub Copilot**, 
 ### Option 1: Universal CLI (`npx skills`)
 
 ```bash
-npx skills add <your-username>/beautiful-frontend
+npx skills add <your-username>/unslop
 ```
 
 *(Replace `<your-username>` with the GitHub owner/org once published.)*
 
 ### Option 2: Copy Directly Into Your Agent's Skills Directory
 
-Clone the repo and copy the `beautiful-frontend/` folder into either the **project** or **user (global)** skills path for your tool:
+Clone the repo and copy the `unslop/` folder into either the **project** or **user (global)** skills path for your tool:
 
 | Agent / Tool | Project Scope (Shared in Repo) | User / Global Scope (All Projects) |
 |---|---|---|
-| **Universal Cross-Agent Standard** | `.agents/skills/beautiful-frontend/` | `~/.agents/skills/beautiful-frontend/` |
-| **Claude Code** | `.claude/skills/beautiful-frontend/` | `~/.claude/skills/beautiful-frontend/` |
-| **Cursor** | `.cursor/skills/beautiful-frontend/` *(or `.agents/skills/`)* | `~/.cursor/skills/beautiful-frontend/` |
-| **Codex CLI** | `.agents/skills/beautiful-frontend/` | `~/.agents/skills/beautiful-frontend/` |
-| **GitHub Copilot** | `.github/skills/beautiful-frontend/` *(or `.agents/skills/`)* | `~/.copilot/skills/beautiful-frontend/` |
+| **Universal Cross-Agent Standard** | `.agents/skills/unslop/` | `~/.agents/skills/unslop/` |
+| **Claude Code** | `.claude/skills/unslop/` | `~/.claude/skills/unslop/` |
+| **Cursor** | `.cursor/skills/unslop/` *(or `.agents/skills/`)* | `~/.cursor/skills/unslop/` |
+| **Codex CLI** | `.agents/skills/unslop/` | `~/.agents/skills/unslop/` |
+| **GitHub Copilot** | `.github/skills/unslop/` *(or `.agents/skills/`)* | `~/.copilot/skills/unslop/` |
 
 ```bash
-git clone https://github.com/<your-username>/beautiful-frontend.git
+git clone https://github.com/<your-username>/unslop.git
 mkdir -p ~/.agents/skills
-cp -r beautiful-frontend ~/.agents/skills/beautiful-frontend
+cp -r unslop ~/.agents/skills/unslop
 ```
 
 ### Recommended Companion Install: Impeccable
 
-`beautiful-frontend` works standalone, and pairs directly with Paul Bakaus's **[Impeccable](https://github.com/pbakaus/impeccable)** (`Apache-2.0`). When Impeccable is installed, `beautiful-frontend` automatically defers to Impeccable's context-gathering (`init`/`teach`) and review (`critique`/`polish`) commands before shipping:
+`unslop` works standalone, and pairs directly with Paul Bakaus's **[Impeccable](https://github.com/pbakaus/impeccable)** (`Apache-2.0`). When Impeccable is installed, `unslop` automatically defers to Impeccable's context-gathering (`init`/`teach`) and review (`critique`/`polish`) commands before shipping:
 
 ```bash
 npx impeccable install
@@ -81,7 +81,7 @@ Every recommended tool is open source or has a usable free tier (verified `2026-
 ## Repository Structure
 
 ```text
-beautiful-frontend/
+unslop/
 ├── SKILL.md                      # Core workflow + progressive-disclosure routing
 ├── README.md                     # Human-facing documentation & installation
 ├── LICENSE                       # Apache-2.0 license

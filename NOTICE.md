@@ -1,12 +1,12 @@
 # Notice and Attribution
 
-`beautiful-frontend` is original documentation licensed under the Apache License, Version 2.0 (see [LICENSE](./LICENSE)). No upstream skill text, rule lists, or component source code are vendored or copied into this repository; all external skills, libraries, and registries are linked for on-demand discovery and installation.
+`unslop` is original documentation licensed under the Apache License, Version 2.0 (see [LICENSE](./LICENSE)). No upstream skill text, rule lists, or component source code are vendored or copied into this repository; all external skills, libraries, and registries are linked for on-demand discovery and installation.
 
 ## Upstream Skills and Design Frameworks
 
 This skill builds on ideas and workflows pioneered by the following open projects and authors:
 
-- **Impeccable** by Paul Bakaus — [github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) / [impeccable.style](https://impeccable.style) (Apache-2.0). Primary design-quality vocabulary, physical-scene/color-strategy framing, anti-slop rules, and critique/polish commands that `beautiful-frontend` defers to when installed.
+- **Impeccable** by Paul Bakaus — [github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) / [impeccable.style](https://impeccable.style) (Apache-2.0). Primary design-quality vocabulary, physical-scene/color-strategy framing, anti-slop rules, and critique/polish commands that `unslop` defers to when installed.
 - **Anthropic `frontend-design`** — [github.com/anthropics/skills](https://github.com/anthropics/skills) (`skills/frontend-design/`). Foundational anti-slop workflow and subject-matter grounding pattern.
 - **taste-skill** (`Leonxlnx/taste-skill`) — [github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT). Gen-1/Gen-2 AI-tell detection, layout/hero discipline, and pre-flight verification concepts.
 - **design-taste** (`h3nryprod01/design-taste`) — [github.com/h3nryprod01/design-taste](https://github.com/h3nryprod01/design-taste), synthesizing **Impeccable**, **Emil Kowalski's design-engineering craft** (`emilkowalski/skill`), and **taste-skill**.
