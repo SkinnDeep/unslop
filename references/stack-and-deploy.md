@@ -1,6 +1,6 @@
 # Stack Selection & Deployment
 
-> Last verified: 2026-12-01
+> Last verified: 2026-12-02
 
 Pick the simplest stack that fits the site's actual interactivity and content model. Do not reach for SSR or heavy meta-frameworks when a static bundle does the job cleanly.
 
@@ -17,7 +17,7 @@ Pick the simplest stack that fits the site's actual interactivity and content mo
 
 > **Backend scope:** If the app later needs authentication, database persistence, or file storage, connect a hosted BaaS like [Supabase](https://supabase.com) or [Firebase](https://firebase.google.com) — backend and database architecture are outside the scope of this skill.
 
-### Tailwind CSS v4 Quick Wiring (Vite + React)
+### Tailwind CSS v4 & Vite TypeScript Wiring
 
 Tailwind v4 uses CSS-first configuration (`@import "tailwindcss";` and `@theme`) — no `tailwind.config.js` or `postcss.config.js` needed:
 
@@ -32,6 +32,8 @@ export default defineConfig({
 });
 ```
 
+When importing local `.jpg`, `.png`, `.webp`, or `.svg` assets in Vite + TypeScript, ensure `src/vite-env.d.ts` exists with `/// <reference types="vite/client" />` so `tsc -b` does not fail with `TS2307`.
+
 ---
 
 ## Deploying to GitHub Pages (Optional Default)
@@ -41,18 +43,20 @@ Offer **GitHub Pages** first when the user wants free static hosting (especially
 ### Critical GitHub Pages Gotchas
 
 1. **Project sites live at `/<repo>/`, not `/`:**
-   Unless deploying to `<username>.github.io` (user root) or a custom domain with `CNAME`, configure the framework base path AND avoid leading-slash hardcoded URLs like `/images/hero.jpg` (use `import.meta.env.BASE_URL` or ES module `import`s):
+   Unless deploying to `<username>.github.io` (user root) or a custom domain with `CNAME`, configure the framework base path AND avoid leading-slash hardcoded URLs like `/favicon.svg` or `/images/hero.jpg` (use `./favicon.svg`, `%BASE_URL%favicon.svg` in `index.html`, `import.meta.env.BASE_URL`, or ES module `import`s):
    - **Vite:** Set `base: "/<repo-name>/"` in `vite.config.ts`.
    - **Astro:** Set `site: "https://<username>.github.io"` and `base: "/<repo-name>"` in `astro.config.mjs`.
    - **Next.js:** Set `output: "export"`, `basePath: "/<repo-name>"`, and `images: { unoptimized: true }` in `next.config.mjs`, plus create an empty `public/.nojekyll` file so `_next/` directories are not ignored by Jekyll.
 2. **Client-side SPA routing 404s on refresh:**
-   GitHub Pages returns a 404 for unknown sub-paths like `/<repo>/projects/rover`. Copy `dist/index.html` to `dist/404.html` during the build/workflow (or use `HashRouter` for multi-route SPAs).
+   GitHub Pages returns a 404 for unknown sub-paths like `/<repo>/projects/rover`. For React SPAs, copy `dist/index.html` to `dist/404.html` during build/CI **and** pass `basename={import.meta.env.BASE_URL}` to `<BrowserRouter>` (or use `HashRouter`). Static MPAs like Astro with custom `404.astro` do not need the `404.html` copy.
 3. **Static files only — zero secrets:**
    GitHub Pages runs no server code. Never embed API keys, private tokens, or secret `VITE_*` variables in client code; everything in `dist/` is public.
 4. **One-time repo setting required:**
    In GitHub -> **Settings -> Pages -> Build and deployment -> Source**, switch from *Deploy from a branch* to **GitHub Actions**.
 
 ### Working GitHub Actions Workflow for Vite (`.github/workflows/deploy.yml`)
+
+Use an active Node LTS line (`"24"` Maintenance LTS through April 2028; Node 20 reached EOL on April 30, 2026) and current Pages actions (`configure-pages@v5`, `upload-pages-artifact@v3`, `deploy-pages@v5`):
 
 ```yaml
 name: Deploy to GitHub Pages
@@ -81,7 +85,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "24"
           cache: "npm"
 
       - name: Install dependencies

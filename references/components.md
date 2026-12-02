@@ -1,6 +1,6 @@
 # Component Sources & Registries
 
-> Last verified: 2026-12-01
+> Last verified: 2026-12-02
 
 **Golden rule:** Search these registries before hand-building complex UI patterns (data tables, command palettes, dialogs, multi-step forms, carousels, navbars, or hero effects). Hand-rolled accessibility logic (focus trapping, ARIA roles, keyboard navigation) almost always has subtle bugs.
 
@@ -34,15 +34,25 @@ Evaluated for maintenance, license clarity, and craft quality:
 
 ---
 
-## Practical Notes & Gotchas
+## Practical Notes & Post-Install Hygiene
 
-### shadcn/ui CLI v4: Base UI vs. Radix UI
-- `npx shadcn@latest init` now defaults to **Base UI** (`@base-ui/react`) instead of Radix UI (`--base base`).
-- Pass `--base radix` if you are integrating third-party registry components that still expect Radix's `asChild` prop (`Slot`). Base UI components use explicit `render` props instead of `asChild`.
-- You can pass a custom theme preset directly during init: `npx shadcn@latest init --preset <preset-code>`.
+### 1. Configuring Namespaced Registries in `components.json`
+`npx shadcn@latest init` now defaults to **Base UI** (`@base-ui/react`) instead of Radix UI (`--base base`). If a `@namespace` registry fails to resolve automatically, map its URL template inside `components.json`:
 
-### Registry Selection Decision Guide
-- **Building a SaaS dashboard, settings screen, or data-dense tool?** Start with **shadcn/ui** + **coss ui** (or **Kibo UI** for specialized pickers/dropzones).
-- **Building a product launch page or portfolio?** Start with **shadcn/ui** + **Motion Primitives** (subtle craft) and add **1–2** focal effects from **Magic UI**, **React Bits**, or **Aceternity UI**.
-- **Cannot find a layout/widget pattern?** Search **21st.dev** (`npx @21st-dev/cli add <user>/<slug>` or copy its registry URL into `npx shadcn@latest add`).
-- **Rule of restraint:** Never mix Aceternity spotlight effects, Magic UI border beams, and React Bits shader cursors on the same screen. One focal effect creates hierarchy; five effects create noise.
+```json
+{
+  "registries": {
+    "@magicui": "https://magicui.design/r/{name}.json",
+    "@aceternity": "https://ui.aceternity.com/r/{name}.json",
+    "@react-bits": "https://reactbits.dev/r/{name}.json",
+    "@coss": "https://cossui.com/r/{name}.json"
+  }
+}
+```
+*(Pass `--base radix` during `init` if third-party components rely heavily on Radix's `asChild` prop, since Base UI uses `render` props instead.)*
+
+### 2. Post-Install Hygiene Checklist (Do After Every Registry Pull)
+1. **Migrate legacy `framer-motion` imports:** Some community registry files still import `"framer-motion"`. Rewrite imports to `"motion/react"` so you don't install two motion runtimes.
+2. **Strip hardcoded AI utility colors:** Replace `bg-slate-900`, `from-purple-500`, `text-zinc-400`, or `border-indigo-500` inside copied components with your scene CSS tokens (`var(--color-surface)`, `var(--color-accent)`).
+3. **Complete all UI states:** Ensure interactive buttons, forms, and panels style `:hover`, `:focus-visible`, `:active`, `disabled`, loading, empty, and validation/error states—not just the happy path.
+4. **Enforce restraint:** Never stack Magic UI beams, Aceternity spotlights, and React Bits cursors on one screen. Keep hero bordered boxes at `0–1` max.

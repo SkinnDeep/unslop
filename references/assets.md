@@ -1,8 +1,8 @@
 # Assets: Typography, Photography, Icons, Color & SVG
 
-> Last verified: 2026-12-01
+> Last verified: 2026-12-02
 
-Studio-grade sites feel tangible because of **real photography, restrained sculptural typography, and one coherent icon family**—not because of decorative badges or CSS grids.
+Studio-grade sites feel tangible because of **authentic visual media, restrained sculptural typography, and one coherent icon family**—not because of decorative badges or CSS grids.
 
 ---
 
@@ -18,28 +18,31 @@ Studio-grade sites feel tangible because of **real photography, restrained sculp
 
 - **Skip as reflexive defaults:** `Inter`, `Roboto`, `Space Grotesk`, `Plus Jakarta Sans`, `Instrument Serif` (especially single italic words), and `JetBrains Mono` (for decorative `01 //` kickers).
 - **Use sculptural display weights:** Real studio brands frequently set hero headlines at weight **`400` or `500`** with tight tracking (`-0.03em` to `-0.045em`) and `line-height: 0.96–1.04`, relying on sheer scale contrast rather than heavy `700`/`800` shouting.
-- **Single-family mastery:** One disciplined variable neo-grotesque (such as `Albert Sans Variable` or `Switzer`) with `font-variant-numeric: tabular-nums` for numbers often looks far more authentic than forcing three mismatched fonts onto one screen.
+- **Single-family mastery:** One disciplined variable neo-grotesque (such as `Albert Sans Variable` or `Switzer`) with `font-variant-numeric: tabular-nums` for numbers often looks far more authentic than forcing three mismatched fonts onto one screen. Do **not** copy one pairing blindly across unrelated briefs—match the typeface to the subject's world.
 
 | Aesthetic / Scene | Display Face | Body Face | Package / Source |
 |---|---|---|---|
 | **Industrial / Precision Hardware** | `Albert Sans Variable` (`400`/`500`) | `Albert Sans Variable` | `@fontsource-variable/albert-sans` |
 | **Modern Studio / Editorial** | `Switzer` or `Satoshi` | `Switzer` or `General Sans` | Fontshare |
-| **Literary / Architectural Monograph** | `Newsreader Variable` | `Figtree Variable` | `@fontsource-variable/newsreader` + `@fontsource-variable/figtree` |
+| **Literary / Craft Monograph** | `Newsreader Variable` | `Figtree Variable` | `@fontsource-variable/newsreader` + `@fontsource-variable/figtree` |
 | **Mid-Century / Expressive Brand** | `Cabinet Grotesk` or `Bricolage Grotesque` | `General Sans` or `DM Sans` | Fontshare / `@fontsource-variable/bricolage-grotesque` |
 | **Avant-Garde / Cultural** | `Syne Variable` or `Epilogue Variable` | `Albert Sans Variable` | `@fontsource-variable/syne` / `@fontsource-variable/epilogue` |
 
 ---
 
-## Visual Media Honesty & Art-Directed Photography
+## Visual Media Honesty & 4-Step Fallback Ladder
 
-1. **Never fake physical objects with inline `<svg>` clip-art.** If the site features a physical product, person, workspace, or landscape, source real photography from the user, **Unsplash** / **Pexels**, or an image-generation tool. Reserve `<svg>` strictly for icons, logotypes, hairlines, and data charts.
-2. **Compose images for typography.** When a photograph sits behind hero text, frame the subject off-center so quiet shadow or sky occupies the text half, apply a smooth directional gradient scrim (`pointer-events-none`), and keep `object-cover` with explicit aspect ratios to prevent layout shift (CLS).
-3. **Never place boxes over photos unless truly interactive.** Let edge-to-edge photography breathe without floating tags, star ratings, or fake badges stamped across the image.
+**Never draw physical hardware, people, ceramics, food, or landscapes with hand-coded `<svg>` clip-art, and NEVER guess or invent `images.unsplash.com/photo-...` URLs from memory** (hallucinated URLs 404 or show the wrong subject). Follow this exact priority ladder:
 
-| Source | URL | License & Status | When to Choose | Usage Rule |
-|---|---|---|---|---|
-| **Unsplash** | [unsplash.com](https://unsplash.com) | Unsplash License (free commercial; no attribution required) · Active | Documentary, architectural, portrait, and studio photography. | Use `loading="lazy"` below the fold, `decoding="async"`, and explicit dimensions. |
-| **Pexels** | [pexels.com](https://www.pexels.com) | Pexels License (free commercial; no attribution required) · Active | High-res editorial photos and muted ambient background video. | Avoid generic staged office/laptop stock; choose moody or candid location shots. |
+1. **User-supplied photography or screenshots:** Always prefer real assets already in the repo or provided by the user.
+2. **Image-generation tool (if available in your environment):** Art-direct studio macro or environmental shots with clean negative space on the text side, zero text overlays, and natural lighting matching your physical scene.
+3. **Live-verified Unsplash / Pexels URLs:** Only use external stock URLs if you searched/fetched and verified the exact image URL in this session.
+4. **No authentic imagery available? Pivot the Hero Archetype:** If you have neither real photos nor an image-generation tool, switch to **Archetype 3 (*Drenched Color Monograph*)** or **Archetype 5 (*Flat Instrument Workspace*)**—let monumental typography, `1px` hairlines, real data charts, or clean interactive previews carry the layout cleanly without fake images or cartoon SVGs.
+
+| Source | URL | License & Status | Usage Rule |
+|---|---|---|---|
+| **Unsplash** | [unsplash.com](https://unsplash.com) | Unsplash License (free commercial; no attribution required) · Active | Use `loading="lazy"` below the fold, `decoding="async"`, `object-cover`, and explicit `aspect-*` dimensions. |
+| **Pexels** | [pexels.com](https://www.pexels.com) | Pexels License (free commercial; no attribution required) · Active | Avoid staged corporate office stock; choose candid, architectural, or tactile location shots. |
 
 ---
 

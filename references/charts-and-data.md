@@ -1,6 +1,6 @@
 # Charts & Data Visualization
 
-> Last verified: 2026-12-01
+> Last verified: 2026-12-02
 
 Default charts scream template when they drop in rainbow bars, Arial labels, and detached legends. Treat charts as first-class typography and color design.
 
@@ -8,12 +8,12 @@ Default charts scream template when they drop in rainbow bars, Arial labels, and
 
 ## Data-Viz Design Rules (Why + How)
 
-1. **Bind charts to your site's design tokens.** Use the exact `--font-sans` / `--font-mono` (with `font-variant-numeric: tabular-nums`) and your tinted `--color-*` palette so charts feel built into the page rather than pasted screenshots.
+1. **Bind charts to your site's design tokens.** Use your project's `--font-sans` with `font-variant-numeric: tabular-nums` and your scene-derived `--color-*` palette so charts belong on the page rather than looking like pasted screenshots.
 2. **Label directly instead of relying on legends.** Legends force readers' eyes to ping-pong back and forth. Place values at bar ends, line endpoints, or inside wide slices whenever geometry allows.
 3. **Never use default rainbow palettes.** Use a single accent color (`--color-accent`) for the highlighted series and muted neutral shades for context, or a perceptually balanced 2–4 step palette.
-4. **Restrain gridlines and chrome.** Use subtle `1px` horizontal dashed rules (or none if values are directly labeled); drop chart boxes, heavy shadows, and redundant axis titles when the headline already states the unit.
-5. **Make charts accessible and responsive.** Give every chart a concise heading/unit, an `aria-label` or `<figcaption>` summarizing the key takeaway, and ensure containers resize cleanly down to `360px` width.
-6. **Respect `prefers-reduced-motion` on animated charts.** Trigger entrance transitions once on scroll when visible (`viewport={{ once: true }}`) and disable animation duration when reduced motion is requested.
+4. **Draw unboxed on the canvas.** Drop heavy outer card boxes, drop shadows, and redundant axis titles when the headline already states the unit; keep only subtle `1px` dashed horizontal gridlines.
+5. **Gate scroll-triggered chart animation with `useInView`.** `<ResponsiveContainer>` runs its entrance animation immediately on mount; if a chart sits below the fold, wrap its container with `useInView(ref, { once: true, amount: 0.25 }) || reduceMotion` so the animation actually plays when scrolled into view.
+6. **Make charts accessible and responsive.** Give every `<figure>` a concise `<figcaption>`, an `aria-label` summarizing the takeaway, and verify readability down to `360px` width.
 
 ---
 
@@ -33,16 +33,17 @@ Default charts scream template when they drop in rainbow bars, Arial labels, and
 
 ---
 
-## Token-Wired Scroll-Triggered Bar Chart Pattern (Recharts + Motion)
+## Token-Wired Scroll-Triggered Bar Chart Pattern (Recharts v3 + Motion)
 
 Key details shown below:
-- Colors come from CSS variables (`var(--color-accent)`), never hardcoded rainbow arrays.
-- `<LabelList>` places values directly on bars so no legend box is needed.
-- `useReducedMotion()` disables bar animation when the user prefers reduced motion.
+- Colors come from CSS variables (`var(--color-accent)`), never rainbow arrays.
+- `(v: unknown) => ...` avoids strict TypeScript errors (`TS2322`) on Recharts v3 `<LabelList formatter>`.
+- `useInView` waits to mount the chart until scrolled into view; `useReducedMotion()` renders immediately with `isAnimationActive={false}`.
 
 ```tsx
+import { useRef } from "react";
 import { BarChart, Bar, XAxis, ResponsiveContainer, LabelList, Cell } from "recharts";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 
 const data = [
   { label: "Frame v1", massKg: 14.2, highlight: false },
@@ -51,45 +52,55 @@ const data = [
 ];
 
 export function MassReductionChart() {
+  const chartRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(chartRef, { once: true, amount: 0.25 });
   const reduceMotion = useReducedMotion();
 
   return (
     <motion.figure
-      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      ref={chartRef}
+      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.35 }}
-      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       aria-label="Chassis mass reduction from 14.2 kg to 7.8 kg across three iterations"
       className="w-full"
     >
-      <figcaption className="mb-3 font-mono text-xs uppercase tracking-wider text-[var(--color-ink-muted)]">
+      <figcaption className="mb-3 border-b border-[var(--color-border)] pb-2 text-xs text-[var(--color-ink-muted)]">
         Chassis mass across iterations (kg — lower is better)
       </figcaption>
       <div className="h-64 w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ top: 24, right: 8, left: 8, bottom: 4 }}>
-            <XAxis
-              dataKey="label"
-              axisLine={false}
-              tickLine={false}
-              tick={{ fill: "var(--color-ink)", fontSize: 12, fontFamily: "var(--font-sans)" }}
-            />
-            <Bar dataKey="massKg" radius={[4, 4, 0, 0]} isAnimationActive={!reduceMotion}>
-              {data.map((entry) => (
-                <Cell
-                  key={entry.label}
-                  fill={entry.highlight ? "var(--color-accent)" : "var(--color-border)"}
-                />
-              ))}
-              <LabelList
-                dataKey="massKg"
-                position="top"
-                formatter={(v: number) => `${v} kg`}
-                style={{ fill: "var(--color-ink)", fontFamily: "var(--font-mono)", fontSize: 12 }}
+        {(inView || reduceMotion) && (
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={data} margin={{ top: 24, right: 8, left: 8, bottom: 4 }}>
+              <XAxis
+                dataKey="label"
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: "var(--color-ink)", fontSize: 12, fontFamily: "var(--font-sans)" }}
               />
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+              <Bar dataKey="massKg" radius={[3, 3, 0, 0]} isAnimationActive={!reduceMotion}>
+                {data.map((entry) => (
+                  <Cell
+                    key={entry.label}
+                    fill={entry.highlight ? "var(--color-accent)" : "var(--color-border)"}
+                  />
+                ))}
+                <LabelList
+                  dataKey="massKg"
+                  position="top"
+                  formatter={(v: unknown) => `${Number(v)} kg`}
+                  style={{
+                    fill: "var(--color-ink)",
+                    fontFamily: "var(--font-sans)",
+                    fontVariantNumeric: "tabular-nums",
+                    fontSize: 12,
+                  }}
+                />
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        )}
       </div>
     </motion.figure>
   );

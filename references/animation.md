@@ -1,6 +1,6 @@
 # Animation, Motion & Interaction Micro-Craft
 
-> Last verified: 2026-12-01
+> Last verified: 2026-12-02
 
 Great motion explains spatial relationships, confirms touch, and stays invisible once learned. Bad motion delays content, janks scroll, or bounces ten elements at once.
 

@@ -1,6 +1,6 @@
 # Beautiful Frontend
 
-An open, cross-agent skill (`SKILL.md` + curated reference guides) that steers AI coding agents away from generic "AI slop" (purple gradients, Inter everywhere, repetitive 3-card grids, uncustomized shadcn defaults) and toward distinctive, well-crafted websites using verified free and open-source tools.
+An open, cross-agent skill (`SKILL.md` + curated reference guides) that steers AI coding agents past both **Gen-1 AI slop** (purple gradients, `Inter` everywhere, glowing orbs, 3 emoji cards) and **Gen-2 AI slop** (reflexive beige+orange palettes, `Space Grotesk`/`Instrument Serif` defaults, eyebrow dot pills, `01 //` mono kickers, nested cards, cartoon product `<svg>`s) toward studio-grade websites built with verified free and open-source tools.
 
 Compatible with **Claude Code**, **Cursor**, **Codex CLI**, **GitHub Copilot**, **Gemini CLI**, **Antigravity**, and any agent supporting the [Agent Skills](https://agentskills.io) specification.
 
@@ -55,7 +55,7 @@ npx impeccable install
 
 ## Example Prompts
 
-- *"Build me a portfolio site in an editorial magazine style with scroll animations and deploy it to GitHub Pages."*
+- *"Build me a portfolio site in an editorial style with scroll animations and deploy it to GitHub Pages."*
 - *"Build a personal portfolio for a mechanical engineering student. Make it look designed, not AI-generated."*
 - *"Add a scroll-triggered stats section with an animated bar chart to this existing page."*
 - *"Redesign this dashboard so it feels sharp and cohesive without looking like stock Tailwind."*
@@ -64,17 +64,17 @@ npx impeccable install
 
 ## What the Skill Points To
 
-Every recommended tool is open source or has a usable free tier (verified `2026-12-01`):
+Every recommended tool is open source or has a usable free tier (verified `2026-12-02`):
 
 | Category | Resources Covered | Reference File |
 |---|---|---|
-| **Design Quality & Anti-Slop** | [Impeccable](https://github.com/pbakaus/impeccable), [Anthropic `frontend-design`](https://github.com/anthropics/skills), [taste-skill](https://github.com/Leonxlnx/taste-skill), [design-taste](https://github.com/h3nryprod01/design-taste), [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), Gen-1 & Gen-2 anti-slop rules | [design-direction.md](references/design-direction.md) |
+| **Design Quality & Anti-Slop** | [Impeccable](https://github.com/pbakaus/impeccable), [Anthropic `frontend-design`](https://github.com/anthropics/skills), [taste-skill](https://github.com/Leonxlnx/taste-skill), [design-taste](https://github.com/h3nryprod01/design-taste), [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines), physical-scene & hero-archetype rules, Gen-1 & Gen-2 anti-slop tables | [design-direction.md](references/design-direction.md) |
 | **Component Registries** | [shadcn/ui](https://ui.shadcn.com) (MIT), [Magic UI](https://magicui.design) (MIT), [Aceternity UI](https://ui.aceternity.com) (Free core), [React Bits](https://reactbits.dev) (MIT), [21st.dev](https://21st.dev), [coss ui](https://coss.com/ui) (MIT registry), [Motion Primitives](https://motion-primitives.com) (MIT), [Cult UI](https://cult-ui.com) (MIT), [Kibo UI](https://kibo-ui.com) (MIT), [Animate UI](https://animate-ui.com) (MIT + Commons Clause) | [components.md](references/components.md) |
-| **Animation & 3D** | Native CSS (`@starting-style`, `view()`, View Transitions), [Motion](https://motion.dev) (`motion`, MIT), [GSAP](https://gsap.com) (100% free Standard License incl. former Club plugins), [Lenis](https://lenis.dev) (MIT), [dotLottie](https://lottiefiles.com) (MIT), [Rive](https://rive.app) (MIT runtime), [Three.js](https://threejs.org) / [React Three Fiber](https://r3f.docs.pmnd.rs) (MIT) | [animation.md](references/animation.md) |
+| **Animation & 3D** | Native CSS (`@starting-style`, `view()`, View Transitions), [Motion](https://motion.dev) (`motion`, MIT), [GSAP](https://gsap.com) (100% free Standard License incl. former Club plugins), [Lenis](https://lenis.dev) (MIT), [dotLottie](https://lottiefiles.com) (MIT), [Rive](https://rive.app) (MIT runtime), [Three.js](https://threejs.org) / [React Three Fiber](https://r3f.docs.pmnd.rs) (MIT), Emil Kowalski / Rauno Freiberg micro-craft | [animation.md](references/animation.md) |
 | **Charts & Data Viz** | [shadcn/ui Charts](https://ui.shadcn.com/docs/components/chart) (MIT), [Recharts](https://recharts.org) (MIT), [Chart.js](https://www.chartjs.org) (MIT), [Observable Plot](https://observablehq.com/plot) (ISC), [D3.js](https://d3js.org) (ISC), [Apache ECharts](https://echarts.apache.org) (Apache-2.0), [uPlot](https://github.com/leeoniya/uPlot) (MIT), [visx](https://airbnb.io/visx) (MIT), [Tremor](https://tremor.so) (Apache-2.0) | [charts-and-data.md](references/charts-and-data.md) |
-| **Typography, Icons, Media & Color** | [Google Fonts](https://fonts.google.com), [Fontshare](https://www.fontshare.com), [Fontsource](https://fontsource.org), [Lucide](https://lucide.dev), [Phosphor](https://phosphoricons.com), [Heroicons](https://heroicons.com), [Tabler](https://tabler.io/icons), [Iconify](https://iconify.design), [Unsplash](https://unsplash.com), [Pexels](https://www.pexels.com), [Realtime Colors](https://www.realtimecolors.com), [Coolors](https://coolors.co), [tweakcn](https://tweakcn.com), [oklch.com](https://oklch.com), [Radix Colors](https://www.radix-ui.com/colors), [Haikei](https://haikei.app), [SVG Backgrounds](https://www.svgbackgrounds.com), [unDraw](https://undraw.co) | [assets.md](references/assets.md) |
-| **Stack & Hosting** | Vite + React + Tailwind v4, Astro, Next.js, Plain HTML/CSS/JS; GitHub Pages (`deploy-pages@v5` + `base` path & `404.html` guide), Cloudflare Workers (Static Assets), Cloudflare Pages, Netlify, Vercel | [stack-and-deploy.md](references/stack-and-deploy.md) |
-| **Pre-Ship Audit** | WCAG AA contrast & keyboard nav, `360px`/`768px`/`1280px` checks, `prefers-reduced-motion`, fonts/images, Open Graph, anti-slop review | [quality-checklist.md](references/quality-checklist.md) |
+| **Typography, Media, Icons & Color** | [Fontshare](https://www.fontshare.com), [Fontsource](https://fontsource.org), [Google Fonts](https://fonts.google.com), [Unsplash](https://unsplash.com), [Pexels](https://www.pexels.com), [Lucide](https://lucide.dev), [Phosphor](https://phosphoricons.com), [Heroicons](https://heroicons.com), [Tabler](https://tabler.io/icons), [Iconify](https://iconify.design), [OKLCH Color Picker](https://oklch.com), [Radix Colors](https://www.radix-ui.com/colors), [Realtime Colors](https://www.realtimecolors.com), [Coolors](https://coolors.co), [tweakcn](https://tweakcn.com), [Haikei](https://haikei.app), [SVG Backgrounds](https://www.svgbackgrounds.com), [unDraw](https://undraw.co) | [assets.md](references/assets.md) |
+| **Stack & Hosting** | Vite + React + Tailwind v4, Astro, Next.js, Plain HTML/CSS/JS; GitHub Pages (`deploy-pages@v5` + Node `24` LTS + `base` path & `404.html` guide), Cloudflare Workers (Static Assets), Cloudflare Pages, Netlify, Vercel | [stack-and-deploy.md](references/stack-and-deploy.md) |
+| **Pre-Ship & Visual AI-Tell Audit** | WCAG AA contrast, `box-shadow` focus rings, mobile `100svh` & nav disclosure, `360px`/`768px`/`1280px`, `prefers-reduced-motion`, Open Graph, and 6-point visual AI-tell rejection gate | [quality-checklist.md](references/quality-checklist.md) |
 
 ---
 
@@ -86,14 +86,18 @@ beautiful-frontend/
 ├── README.md                     # Human-facing documentation & installation
 ├── LICENSE                       # Apache-2.0 license
 ├── NOTICE.md                     # Upstream attribution (links only; zero copied code)
+├── docs/
+│   └── screenshots/
+│       ├── before.png            # Default vibecoded output capture
+│       └── after.png             # Redesigned output capture using this skill
 └── references/
-    ├── design-direction.md       # Named aesthetics, design brief, tokens, anti-slop rules
-    ├── components.md             # Component registries & customization rules
-    ├── animation.md              # CSS-first, Motion, GSAP, Lenis, Lottie, Rive, Three.js
-    ├── charts-and-data.md        # Charting libraries, token wiring, direct labeling
-    ├── assets.md                 # Fonts, pairings, icons, photography, OKLCH, SVGs
+    ├── design-direction.md       # Physical scenes, hero archetypes, light/dark tokens, anti-slop
+    ├── components.md             # Component registries, components.json & post-install hygiene
+    ├── animation.md              # CSS-first, Motion, GSAP, Lenis, Lottie, Rive, Three.js, micro-craft
+    ├── charts-and-data.md        # Charting libraries, token wiring, direct labeling, useInView
+    ├── assets.md                 # Non-cliché fonts, 4-step media fallback, icons, OKLCH, SVGs
     ├── stack-and-deploy.md       # Stack selection, GitHub Pages workflow & gotchas
-    └── quality-checklist.md      # Pre-ship accessibility, responsive & polish audit
+    └── quality-checklist.md      # Pre-ship accessibility, responsive, micro-craft & visual AI gate
 ```
 
 ---
