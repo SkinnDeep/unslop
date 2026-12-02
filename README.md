@@ -10,8 +10,8 @@ Compatible with **Claude Code**, **Cursor**, **Codex CLI**, **GitHub Copilot**, 
 
 | Generic AI Output *(Without Skill)* | Intentional Design *(With `beautiful-frontend`)* |
 |---|---|
-| ![Before screenshot placeholder](docs/screenshots/before-placeholder.png) | ![After screenshot placeholder](docs/screenshots/after-placeholder.png) |
-| *Placeholder: drop in a capture of default purple-gradient / Inter / 3-card output.* | *Placeholder: drop in a capture built with a named aesthetic, custom OKLCH tokens, and restrained motion.* |
+| ![Before screenshot: default purple gradient, Inter font, and three emoji cards](docs/screenshots/before.png) | ![After screenshot: Swiss Industrial Field Instrument aesthetic with OKLCH tokens and Space Grotesk](docs/screenshots/after.png) |
+| *Default vibecoded output: `slate-950`, purple-to-blue gradient text, `Inter`, fake logo strip, and three identical emoji cards.* | *Redesigned with `beautiful-frontend`: Swiss / Industrial Field Instrument aesthetic, OKLCH drafting-chalk + Rescue Orange tokens, self-hosted Space Grotesk / DM Sans / JetBrains Mono, interactive hardware simulator (`motion/react`), and token-wired telemetry (`recharts`).* |
 
 ---
 
